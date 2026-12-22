@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>うちのこクイズ</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="app-bg"></div>
+
+    <!-- 共通ヘッダー（ホーム・セッティング・リザルト用） -->
+    <header id="global-header" class="global-header">
+        <h1>うちのこクイズ</h1>
+    </header>
+
+    <main class="container">
+        <!-- ホーム画面 -->
+        <section id="screen-home" class="screen active">
+            <div class="card home-card">
+                <p class="subtitle">モードをえらんでね！</p>
+                <div class="mode-list">
+                    <button class="btn mode-btn" data-mode="name-to-author">
+                        <span class="mode-title">名前 ⇒ 作者</span>
+                        <span class="mode-desc">キャラの名前から作者を当てよう</span>
+                    </button>
+                    <button class="btn mode-btn" data-mode="name-to-image">
+                        <span class="mode-title">名前 ⇒ 画像</span>
+                        <span class="mode-desc">キャラの名前から見た目を当てよう</span>
+                    </button>
+                    <button class="btn mode-btn" data-mode="image-to-name">
+                        <span class="mode-title">画像 ⇒ 名前</span>
+                        <span class="mode-desc">キャラの見た目から名前を当てよう</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- セッティング画面 -->
+        <section id="screen-settings" class="screen">
+            <div class="card settings-card">
+                <h2 id="selected-mode-label" class="section-title">モード設定</h2>
+
+                <div class="setting-group">
+                    <h3>制限時間</h3>
+                    <div class="toggle-group" id="time-mode-group">
+                        <button class="btn chip-btn active" data-time="normal">通常（15秒）</button>
+                        <button class="btn chip-btn" data-time="none">制限時間なし</button>
+                    </div>
+                    <p class="setting-note" id="time-note">残り12秒までに正解で +2pt、0秒までで +1pt！</p>
+                </div>
+
+                <div class="setting-group">
+                    <h3>出題数</h3>
+                    <div class="toggle-group" id="count-group">
+                        <button class="btn chip-btn active" data-count="10">10問</button>
+                        <button class="btn chip-btn" data-count="20">20問</button>
+                        <button class="btn chip-btn" data-count="30">30問</button>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button id="btn-back-home" class="btn sub-btn">もどる</button>
+                    <button id="btn-start-quiz" class="btn primary-btn">START</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- カウントダウン画面 -->
+        <section id="screen-countdown" class="screen">
+            <div class="countdown-wrapper">
+                <div id="countdown-number" class="countdown-number">3</div>
+            </div>
+        </section>
+
+        <!-- 出題画面 -->
+        <section id="screen-quiz" class="screen">
+            <div class="quiz-top-bar">
+                <div class="timer-area" id="timer-area">
+                    <div class="timer-bar-wrap">
+                        <div id="timer-bar" class="timer-bar"></div>
+                        <!-- 残り12秒ライン（15秒中80%の位置） -->
+                        <div class="bonus-marker" title="ここまで +2pt!"></div>
+                    </div>
+                    <div class="timer-clock">
+                        <span class="clock-icon">⏱</span>
+                        <span id="timer-text">15</span>
+                    </div>
+                </div>
+
+                <div class="quiz-meta-row">
+                    <div class="meta-left">
+                        <span id="q-number" class="q-badge">Q1</span>
+                        <span id="q-prompt" class="q-prompt">この子の作者はだれ？</span>
+                    </div>
+                    <div class="meta-right">
+                        <span id="score-display" class="score-badge">0pt</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 問題エリア -->
+            <div id="question-content" class="question-area fade-target">
+                <!-- テキスト問題用 -->
+                <div id="question-text-box" class="question-text-box hidden">
+                    <ruby id="question-ruby" class="ruby-block">
+                        <rb id="question-name" class="autofit-text"></rb>
+                        <rt id="question-rt"></rt>
+                    </ruby>
+                </div>
+                <!-- 画像問題用 -->
+                <div id="question-image-box" class="question-image-box hidden">
+                    <img id="question-image" src="" alt="問題キャラクター" />
+                </div>
+
+                <!-- 回答後の正解表示（A.○○） -->
+                <div id="answer-reveal" class="answer-reveal hidden">
+                    <span class="a-prefix">A.</span>
+                    <ruby class="ruby-block">
+                        <rb id="answer-name"></rb>
+                        <rt id="answer-rt"></rt>
+                    </ruby>
+                </div>
+            </div>
+
+            <!-- 選択肢エリア -->
+            <div id="choices-container" class="choices-container fade-target"></div>
+
+            <!-- 正解 / 不正解 オーバーレイ演出 -->
+            <div id="feedback-overlay" class="feedback-overlay hidden">
+                <span id="feedback-text">正解！</span>
+            </div>
+        </section>
+
+        <!-- リザルト画面 -->
+        <section id="screen-result" class="screen">
+            <div class="card result-card">
+                <div class="result-meta">
+                    <span id="result-mode" class="pill">名前 ⇒ 作者</span>
+                    <span id="result-count" class="pill">10問</span>
+                </div>
+
+                <div class="result-score-box">
+                    <p class="result-score-label" id="result-score-label">獲得スコア</p>
+                    <div class="result-score" id="result-score">0<span>pt</span></div>
+                </div>
+
+                <div class="action-row result-actions">
+                    <button id="btn-retry" class="btn primary-btn">もう一度挑戦</button>
+                    <button id="btn-result-home" class="btn sub-btn">ホームへ</button>
+                </div>
+
+                <h3 class="history-title">出題一覧</h3>
+                <div id="result-list" class="result-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
