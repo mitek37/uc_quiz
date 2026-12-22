@@ -425,12 +425,13 @@ async function handleAnswer(selectedValue) {
         number: state.currentIndex + 1,
         char: q.char,
         author: q.author,
+        selectedValue: selectedValue,
         correctValue,
         isCorrect,
         earned,
     });
 
-    await sleep(1600);
+    await sleep(2200);
 
     state.currentIndex += 1;
     if (state.currentIndex < state.questions.length) {
@@ -464,13 +465,18 @@ async function showResult() {
     for (const item of state.history) {
         const row = document.createElement("div");
         row.className = `result-item ${item.isCorrect ? "ok" : "ng"}`;
+    
+        const userAnswerText =
+            item.selectedValue === null ? "時間切れ" : item.selectedValue;
+        const ptText =
+            state.timeMode === "normal" ? ` (+${item.earned}pt)` : "";
 
         row.innerHTML = `
             <div class="result-item-left">
                 <img class="result-thumb" src="${getImagePath(item.char)}" alt="${item.char}">
                 <div class="result-info">
-                    <div><strong>Q${item.number}. ${item.char}</strong>（${item.author}）</div>
-                    <div>A. ${item.correctValue}${state.timeMode === "normal" && item.isCorrect ? ` (+${item.earned}pt)` : ""}</div>
+                    <div><strong>Q${item.number}. ${item.char}</strong> 回答：${userAnswerText}</div>
+                    <div>A.${item.correctValue}${ptText}</div>
                 </div>
             </div>
             <div class="result-mark">${item.isCorrect ? "◯" : "✕"}</div>

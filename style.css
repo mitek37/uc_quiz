@@ -424,7 +424,11 @@ body {
     font-weight: 400;
     color: rgba(61, 53, 64, 0.55);
     margin-bottom: 2px;
-    min-height: 1em;
+    line-height: 1;
+}
+
+.ruby-block rt:empty {
+    display: none;
 }
 
 #question-name {
@@ -461,6 +465,7 @@ body {
     border-radius: 999px;
     font-size: 1.35rem;
     font-weight: 700;
+    line-height: 1.2;
     color: #2c8f47;
     box-shadow: 0 4px 12px rgba(82, 196, 106, 0.25);
     border: 2px solid var(--correct-border);
