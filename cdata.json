@@ -180,7 +180,7 @@
     },
     "アリサ":{
         "pronun":"",
-        "image":".png"
+        "image":"arisa.png"
     },
     "雨夢灰音":{
         "pronun":"あまゆめはいね",
@@ -204,7 +204,7 @@
     },
     "枯暮":{
         "pronun":"こぐれ",
-        "image":"kokure.png"
+        "image":"kogure.png"
     },
     "バール・バレッタ":{
         "pronun":"",
@@ -294,10 +294,6 @@
         "pronun":"きかんせつな",
         "image":"kikan.png"
     },
-    "モダン":{
-        "pronun":"",
-        "image":"modan.png"
-    },
     "龍裂巻":{
         "pronun":"りゅうざきまき",
         "image":"ryuzakima.png"
@@ -336,7 +332,7 @@
     },
     "福銑":{
         "pronun":"ふくずく",
-        "image":".png"
+        "image":"hukuzu.png"
     },
     "ミタ":{
         "pronun":"",
@@ -434,7 +430,7 @@
         "pronun":"",
         "image":"rinsu.png"
     },
-    "ハ―ル・ベイン":{
+    "ハール・ベイン":{
         "pronun":"",
         "image":"harube.png"
     },
@@ -450,9 +446,9 @@
         "pronun":"",
         "image":"pandok.png"
     },
-    "プラム":{
+    "プラネ":{
         "pronun":"",
-        "image":"puramu.png"
+        "image":"purane.png"
     },
     "龍裂廻":{
         "pronun":"りゅうざきかい",
@@ -477,6 +473,10 @@
     "マルリオ":{
         "pronun":"",
         "image":"maruri.png"
+    },
+    "モダン":{
+        "pronun":"",
+        "image":"modan.png"
     },
 
 

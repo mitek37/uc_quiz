@@ -172,36 +172,42 @@ function generateQuestions(count) {
 
 function buildChoices(correctAuthor, correctChar) {
     if (state.mode === "name-to-author") {
-        // 正解1 + ランダムな不正解作者3
+       // 正解の作者1 + 残りの作者から重複なしでランダム3
         const others = shuffle(authorList.filter((a) => a !== correctAuthor));
         const selected = [correctAuthor, ...others.slice(0, 3)];
         return shuffle(selected);
     }
 
     // 名前⇒画像 / 画像⇒名前 の場合
-    // ・正解
-    // ・同じ作者の別キャラ
-    // ・違う作者のキャラ
-    // ・完全ランダムのキャラ
+    // ・正解のキャラ1
+    // ・残り3つは「randomize.json の確率表で作者を決定 → その作者のキャラからランダムに1人」を繰り返す
+    // （同じ作者が複数回選ばれてもOK、ただし同じキャラの重複はNG）
     const chosenSet = new Set([correctChar]);
 
-    const sameAuthorPool = (characterMap[correctAuthor] || []).filter(
-        (c) => !chosenSet.has(c)
-    );
-    if (sameAuthorPool.length > 0) {
-        chosenSet.add(pickRandom(sameAuthorPool));
+    let guard = 0; // 万が一の無限ループ防止
+    while (chosenSet.size < 4 && guard < 100) {
+        guard += 1;
+
+        // まだ選ばれていないキャラが1人以上いる作者だけを対象に確率抽選
+        const availableAuthors = authorList.filter((a) =>
+            (characterMap[a] || []).some((c) => !chosenSet.has(c))
+        );
+        if (availableAuthors.length === 0) break;
+
+        const pickedAuthor = pickWeightedAuthor(availableAuthors);
+        const candidates = (characterMap[pickedAuthor] || []).filter(
+            (c) => !chosenSet.has(c)
+        );
+        if (candidates.length > 0) {
+            chosenSet.add(pickRandom(candidates));
+        }
     }
 
-    const diffAuthorPool = allCharacters.filter(
-        (c) => charToAuthor[c] !== correctAuthor && !chosenSet.has(c)
-    );
-    if (diffAuthorPool.length > 0) {
-        chosenSet.add(pickRandom(diffAuthorPool));
-    }
-
-    const anyPool = () => allCharacters.filter((c) => !chosenSet.has(c));
-    while (chosenSet.size < 4 && anyPool().length > 0) {
-        chosenSet.add(pickRandom(anyPool()));
+    // もし念のため4つ未満だった場合の保険（全キャラから補充）
+    while (chosenSet.size < 4) {
+        const remaining = allCharacters.filter((c) => !chosenSet.has(c));
+        if (remaining.length === 0) break;
+        chosenSet.add(pickRandom(remaining));
     }
 
     return shuffle([...chosenSet]);
