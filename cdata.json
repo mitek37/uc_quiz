@@ -59,10 +59,6 @@
         "pronun":"モデラート",
         "image":"modera.png"
     },
-    "あさひ":{
-        "pronun":"",
-        "image":"asahi.png"
-    },
     "ピクセリモ":{
         "pronun":"",
         "image":"pikuse.png"
@@ -114,6 +110,18 @@
     "アルペジオ":{
         "pronun":"",
         "image":"arupe.png"
+    },
+    "ベルゼール":{
+        "pronun":"",
+        "image":"beruze.png"
+    },
+    "バーファノーテ":{
+        "pronun":"",
+        "image":"bafano.png"
+    },
+    "蛙播紫苑":{
+        "pronun":"",
+        "image":"appasi.png"
     },
 
 
@@ -206,7 +214,7 @@
         "pronun":"",
         "image":"neon.png"
     },
-    "砂じん":{
+    "砂肕":{
         "pronun":"さじん",
         "image":"sajin.png"
     },
@@ -271,7 +279,7 @@
         "image":"karasu.png"
     },
     "N/Aイメージ":{
-        "pronun":"(読み不詳 多分「イメージ」)",
+        "pronun":"",
         "image":"imeji.png"
     },
     "クラム":{
@@ -280,7 +288,7 @@
     },
     "ハシラ":{
         "pronun":"",
-        "image":"hashira.png"
+        "image":"hasira.png"
     },
     "機艦切七":{
         "pronun":"きかんせつな",
@@ -442,7 +450,34 @@
         "pronun":"",
         "image":"pandok.png"
     },
-
+    "プラム":{
+        "pronun":"",
+        "image":"puramu.png"
+    },
+    "龍裂廻":{
+        "pronun":"りゅうざきかい",
+        "image":"ryuzakika.png"
+    },
+    "和門黒子":{
+        "pronun":"わもんくろこ",
+        "image":"wamon.png"
+    },
+    "ロルド・アルマート":{
+        "pronun":"",
+        "image":"rorudo.png"
+    },
+    "モナカ":{
+        "pronun":"",
+        "image":"monaka.png"
+    },
+    "ミュローネ":{
+        "pronun":"",
+        "image":"myurone.png"
+    },
+    "マルリオ":{
+        "pronun":"",
+        "image":"maruri.png"
+    },
 
 
     "藤村旭陽(あーちゃん)":{
@@ -486,8 +521,8 @@
         "image":"yasirora.png"
     },
     "𡚴原海璃":{
-        "pronun":"",
-        "image":".png"
+        "pronun":"あけんばらかいり",
+        "image":"aken.png"
     },
     "ベネデッド・シェリー":{
         "pronun":"",
@@ -560,8 +595,8 @@
         "pronun":"",
         "image":"hana.png"
     },
-    "おとど":{
-        "pronun":"",
+    "𱁬":{
+        "pronun":"おとど",
         "image":"otodo.png"
     },
     "アンノ":{
@@ -572,8 +607,8 @@
 
 
     "海東蒔月":{
-        "pronun":"",
-        "image":".png"
+        "pronun":"かいどうしづく",
+        "image":"kaido.png"
     },
     "ブラム・ブラッド=ファニュ":{
         "pronun":"",
@@ -584,20 +619,20 @@
         "image":"keio.png"
     },
     "伽藍響":{
-        "pronun":"",
-        "image":".png"
+        "pronun":"ときあいひびき",
+        "image":"tokia.png"
     },
     "嵐月鈴":{
-        "pronun":"",
-        "image":".png"
+        "pronun":"ランユーリン",
+        "image":"ranyu.png"
     },
     "御子柴希":{
-        "pronun":"",
-        "image":".png"
+        "pronun":"みこしばのぞみ",
+        "image":"mikosi.png"
     },
     "双葉星":{
-        "pronun":"",
-        "image":".png"
+        "pronun":"ふたばしょう",
+        "image":"futaba.png"
     },
     "クオン":{
         "pronun":"",
@@ -612,31 +647,31 @@
         "image":"kei.png"
     },
     "蓮季蓮":{
-        "pronun":"",
-        "image":".png"
+        "pronun":"はすきれん",
+        "image":"hasuki.png"
     },
     "柴理乱":{
-        "pronun":"",
-        "image":".png"
+        "pronun":"しばりらん",
+        "image":"sibari.png"
     },
     "フェルヴニール":{
         "pronun":"",
         "image":"feruvu.png"
     },
     "A-12":{
-        "pronun":"",
+        "pronun":"アナスタシヤ",
         "image":"a12.png"
     },
     "B-27":{
-        "pronun":"",
+        "pronun":"キーラ",
         "image":"b27.png"
     },
     "C-58":{
-        "pronun":"",
+        "pronun":"フェヴローニャ",
         "image":"c58.png"
     },
     "D-1":{
-        "pronun":"",
+        "pronun":"ダリア",
         "image":"d1.png"
     },
     "ルドラ・グラウティカ":{
@@ -653,7 +688,7 @@
         "image":"hizaku.png"
     },
     "秋山しおん":{
-        "pronun":"",
+        "pronun":"あきやましおん",
         "image":"akiya.png"
     },
 
@@ -664,15 +699,15 @@
         "image":"kanata.png"
     },
     "異海カナタ":{
-        "pronun":"いかいカナタ",
+        "pronun":"(読み不詳 多分「いかいかなた」)",
         "image":"ikai.png"
     },
     "雨水咲":{
-        "pronun":"うすいさき",
+        "pronun":"うすいさく",
         "image":"usui.png"
     },
     "外音零":{
-        "pronun":"",
+        "pronun":"(読み不詳)",
         "image":".png"
     },
     "心風凪":{
@@ -680,7 +715,7 @@
         "image":"kokoro.png"
     },
     "色影":{
-        "pronun":"",
+        "pronun":"(読み不詳)",
         "image":".png"
     },
 
@@ -695,7 +730,7 @@
         "image":"touti.png"
     },
     "紫来":{
-        "pronun":"",
+        "pronun":"(読み不詳)",
         "image":"murasa.png"
     },
 
@@ -717,5 +752,10 @@
     "立華衣愛":{
         "pronun":"たちばないあい",
         "image":"tatiba.png"
+    },
+
+    "モノ・ローデシア":{
+        "pronun":"",
+        "image":"monoro.png"
     }
 }
