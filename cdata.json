@@ -474,9 +474,9 @@
         "pronun":"",
         "image":"maruri.png"
     },
-    "モダン":{
+    "ラオ・ルー":{
         "pronun":"",
-        "image":"modan.png"
+        "image":"raoru.png"
     },
 
 
@@ -688,7 +688,7 @@
     },
     "外音零":{
         "pronun":"(読み不詳)",
-        "image":".png"
+        "image":"geon.png"
     },
     "心風凪":{
         "pronun":"こころかぜなぎ",
@@ -696,7 +696,7 @@
     },
     "色影":{
         "pronun":"(読み不詳)",
-        "image":".png"
+        "image":"sikika.png"
     },
 
 
@@ -728,6 +728,8 @@
         "pronun":"",
         "image":"yoibo.png"
     },
+
+
 
     "立華衣愛":{
         "pronun":"たちばないあい",

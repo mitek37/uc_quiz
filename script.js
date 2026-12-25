@@ -1,11 +1,8 @@
-// =========================================================
-// データ格納・設定・状態
-// =========================================================
-let characterMap = {};     // { "作者1": ["キャラ1", ...], ... }
-let percentMap = {};         // { "作者1": 16, ... }
-let cdataMap = {};             // { "キャラ1": { pronun: "...", image: "c1.png" }, ... }
+let characterMap = {};    
+let percentMap = {};   
+let cdataMap = {};         
 let authorList = [];
-let charToAuthor = {};     // { "キャラ1": "作者1", ... }
+let charToAuthor = {};    
 let allCharacters = [];
 
 const MODE_INFO = {
@@ -15,11 +12,11 @@ const MODE_INFO = {
 };
 
 const TIME_LIMIT_SEC = 15;
-const BONUS_THRESHOLD_SEC = 12; // 残り12秒まで +2pt
+const BONUS_THRESHOLD_SEC = 12;
 
 const state = {
     mode: "name-to-author",
-    timeMode: "normal", // "normal" | "none"
+    timeMode: "normal", 
     totalQuestions: 10,
     currentIndex: 0,
     score: 0,
@@ -30,9 +27,6 @@ const state = {
     answered: false,
 };
 
-// =========================================================
-// 初期化（JSON読み込み）
-// =========================================================
 async function loadGameData() {
     const [charRes, randRes, cdataRes] = await Promise.all([
         fetch("character.json"),
@@ -69,9 +63,6 @@ function getPronun(charName) {
     return info && info.pronun ? info.pronun.trim() : "";
 }
 
-// =========================================================
-// 画面遷移・フェード演出ヘルパー
-// =========================================================
 function sleep(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -90,7 +81,6 @@ async function showScreen(screenId, showHeader = true) {
 
     const next = document.getElementById(screenId);
     next.classList.add("active");
-    // 次フレームで visible を付けて確実にフェードインさせる
     requestAnimationFrame(() => {
         requestAnimationFrame(() => {
             next.classList.add("visible");
@@ -98,7 +88,6 @@ async function showScreen(screenId, showHeader = true) {
     });
 }
 
-// 枠からはみ出すテキストのフォントサイズを自動縮小
 function autoFitText(el, maxPx = 36, minPx = 14) {
     if (!el) return;
     let size = maxPx;
@@ -126,9 +115,6 @@ function pickRandom(arr) {
     return arr[Math.floor(Math.random() * arr.length)];
 }
 
-// =========================================================
-// 問題と選択肢の生成ロジック
-// =========================================================
 function pickWeightedAuthor(availableAuthors) {
     const totalWeight = availableAuthors.reduce(
         (sum, a) => sum + (Number(percentMap[a]) || 0),
@@ -149,7 +135,6 @@ function generateQuestions(count) {
     const questions = [];
 
     for (let i = 0; i < count; i++) {
-        // まだ未使用のキャラが残っている作者のみ対象
         const availableAuthors = authorList.filter((a) =>
             characterMap[a].some((c) => !usedChars.has(c))
         );
@@ -172,23 +157,17 @@ function generateQuestions(count) {
 
 function buildChoices(correctAuthor, correctChar) {
     if (state.mode === "name-to-author") {
-       // 正解の作者1 + 残りの作者から重複なしでランダム3
         const others = shuffle(authorList.filter((a) => a !== correctAuthor));
         const selected = [correctAuthor, ...others.slice(0, 3)];
         return shuffle(selected);
     }
 
-    // 名前⇒画像 / 画像⇒名前 の場合
-    // ・正解のキャラ1
-    // ・残り3つは「randomize.json の確率表で作者を決定 → その作者のキャラからランダムに1人」を繰り返す
-    // （同じ作者が複数回選ばれてもOK、ただし同じキャラの重複はNG）
     const chosenSet = new Set([correctChar]);
 
-    let guard = 0; // 万が一の無限ループ防止
+    let guard = 0; 
     while (chosenSet.size < 4 && guard < 100) {
         guard += 1;
 
-        // まだ選ばれていないキャラが1人以上いる作者だけを対象に確率抽選
         const availableAuthors = authorList.filter((a) =>
             (characterMap[a] || []).some((c) => !chosenSet.has(c))
         );
@@ -203,7 +182,6 @@ function buildChoices(correctAuthor, correctChar) {
         }
     }
 
-    // もし念のため4つ未満だった場合の保険（全キャラから補充）
     while (chosenSet.size < 4) {
         const remaining = allCharacters.filter((c) => !chosenSet.has(c));
         if (remaining.length === 0) break;
@@ -213,9 +191,6 @@ function buildChoices(correctAuthor, correctChar) {
     return shuffle([...chosenSet]);
 }
 
-// =========================================================
-// カウントダウン → クイズ進行
-// =========================================================
 async function startCountdown() {
     await showScreen("screen-countdown", false);
     const el = document.getElementById("countdown-number");
@@ -229,7 +204,7 @@ async function startCountdown() {
         el.textContent = step.text;
         el.style.color = step.color;
         el.style.animation = "none";
-        void el.offsetWidth; // アニメーション再再生
+        void el.offsetWidth; 
         el.style.animation = "popCount 0.9s ease forwards";
         await sleep(920);
     }
@@ -291,7 +266,7 @@ function startTimer() {
 
         if (state.remainingSec <= 0) {
             stopTimer();
-            handleAnswer(null); // 時間切れ
+            handleAnswer(null); 
         }
     }, 50);
 }
@@ -314,10 +289,8 @@ async function renderQuestion() {
     const scoreEl = document.getElementById("score-display");
     scoreEl.textContent = state.timeMode === "none" ? "練習モード" : `${state.score}pt`;
 
-    // 正解表示を隠す
     document.getElementById("answer-reveal").classList.add("hidden");
 
-    // 問題エリア描画
     const qTextBox = document.getElementById("question-text-box");
     const qImageBox = document.getElementById("question-image-box");
 
@@ -337,7 +310,6 @@ async function renderQuestion() {
         autoFitText(qName, 38, 16);
     }
 
-    // 選択肢描画
     choicesEl.innerHTML = "";
     const isImageChoices = state.mode === "name-to-image";
     choicesEl.classList.toggle("grid-mode", isImageChoices);
@@ -398,7 +370,6 @@ async function handleAnswer(selectedValue) {
     const correctValue = state.mode === "name-to-author" ? q.author : q.char;
     const isCorrect = selectedValue === correctValue;
 
-    // スコア計算
     let earned = 0;
     if (isCorrect && state.timeMode === "normal") {
         earned = state.remainingSec >= BONUS_THRESHOLD_SEC ? 2 : 1;
@@ -406,7 +377,6 @@ async function handleAnswer(selectedValue) {
         document.getElementById("score-display").textContent = `${state.score}pt`;
     }
 
-    // ボタンの色付け & 無効化
     document.querySelectorAll(".choice-btn").forEach((btn) => {
         btn.disabled = true;
         const val = btn.dataset.value;
@@ -417,7 +387,6 @@ async function handleAnswer(selectedValue) {
         }
     });
 
-    // A.○○ 表示（キャラ名の場合は読み仮名も表示）
     const reveal = document.getElementById("answer-reveal");
     document.getElementById("answer-name").textContent = correctValue;
     document.getElementById("answer-rt").textContent =
@@ -426,7 +395,6 @@ async function handleAnswer(selectedValue) {
 
     showFeedback(isCorrect);
 
-    // 履歴記録
     state.history.push({
         number: state.currentIndex + 1,
         char: q.char,
@@ -447,9 +415,6 @@ async function handleAnswer(selectedValue) {
     }
 }
 
-// =========================================================
-// リザルト画面
-// =========================================================
 async function showResult() {
     document.getElementById("result-mode").textContent = MODE_INFO[state.mode].label;
     document.getElementById("result-count").textContent = `${state.questions.length}問`;
@@ -493,11 +458,7 @@ async function showResult() {
     await showScreen("screen-result", true);
 }
 
-// =========================================================
-// イベントリスナー登録
-// =========================================================
 function bindEvents() {
-    // ホーム：モード選択
     document.querySelectorAll(".mode-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
             state.mode = btn.dataset.mode;
@@ -506,7 +467,6 @@ function bindEvents() {
         });
     });
 
-    // セッティング：制限時間
     document.querySelectorAll("#time-mode-group .chip-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
             document.querySelectorAll("#time-mode-group .chip-btn").forEach((b) => b.classList.remove("active"));
@@ -519,7 +479,6 @@ function bindEvents() {
         });
     });
 
-    // セッティング：出題数
     document.querySelectorAll("#count-group .chip-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
             document.querySelectorAll("#count-group .chip-btn").forEach((b) => b.classList.remove("active"));
@@ -534,7 +493,6 @@ function bindEvents() {
     document.getElementById("btn-result-home").addEventListener("click", () => showScreen("screen-home", true));
 }
 
-// 起動処理
 window.addEventListener("DOMContentLoaded", async () => {
     bindEvents();
     try {
