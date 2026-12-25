@@ -47,7 +47,7 @@
         "pronun":"",
         "image":"anda.png"
     },
-    "アレグロ":{
+    "繧｢繝ｬ繧ｰ繝ｭ":{
         "pronun":"アレグロ",
         "image":"aregu.png"
     },
@@ -55,7 +55,7 @@
         "pronun":"レント",
         "image":"rento.png"
     },
-    "モデラート":{
+    "繝｢縺ｧ繝ｩ繝ｼ縺ｨ":{
         "pronun":"モデラート",
         "image":"modera.png"
     },
@@ -595,8 +595,8 @@
         "pronun":"",
         "image":"hana.png"
     },
-    "𱁬":{
-        "pronun":"おとど",
+    "おとど":{
+        "pronun":"",
         "image":"otodo.png"
     },
     "アンノ":{
@@ -621,10 +621,6 @@
     "伽藍響":{
         "pronun":"ときあいひびき",
         "image":"tokia.png"
-    },
-    "嵐月鈴":{
-        "pronun":"ランユーリン",
-        "image":"ranyu.png"
     },
     "御子柴希":{
         "pronun":"みこしばのぞみ",
@@ -657,22 +653,6 @@
     "フェルヴニール":{
         "pronun":"",
         "image":"feruvu.png"
-    },
-    "A-12":{
-        "pronun":"アナスタシヤ",
-        "image":"a12.png"
-    },
-    "B-27":{
-        "pronun":"キーラ",
-        "image":"b27.png"
-    },
-    "C-58":{
-        "pronun":"フェヴローニャ",
-        "image":"c58.png"
-    },
-    "D-1":{
-        "pronun":"ダリア",
-        "image":"d1.png"
     },
     "ルドラ・グラウティカ":{
         "pronun":"",
